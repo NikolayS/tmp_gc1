@@ -1,0 +1,103 @@
+.forces {
+  background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+  color: var(--t-on-navy);
+}
+
+.forces__eyebrow {
+  color: var(--gold);
+}
+
+.forces__title {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  color: var(--white);
+}
+
+.forces__title span {
+  display: block;
+}
+
+.forces__lead {
+  margin: 1.25rem 0 0;
+  max-width: 52ch;
+  color: var(--t-on-navy-muted);
+}
+
+/* ---- Cards grid ---- */
+.forces__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.forces__card {
+  position: relative;
+  padding: 2rem 1.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-on-navy);
+  border-top: 2px solid var(--gold);
+  overflow: hidden;
+}
+
+.forces__index {
+  position: absolute;
+  top: 0.75rem;
+  right: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.forces__card-title {
+  margin: 0 0 0.9rem;
+  padding-right: 2.25rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--white);
+}
+
+.forces__card-body {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: var(--lh-body);
+  color: var(--t-on-navy-muted);
+}
+
+/* ---- Quote band ---- */
+.forces__quote {
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 2rem 2.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--gold);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--white);
+}
+
+.forces__em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .forces__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forces__quote {
+    padding: 1.5rem 1.75rem;
+  }
+}

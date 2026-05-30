@@ -1,0 +1,76 @@
+/* ============================================================
+   Game Changers — Design Tokens
+   Colors sampled directly from the source design PNG.
+   ============================================================ */
+
+:root {
+  /* ---- Brand palette ---- */
+  --ink: #0e1c2c;          /* header / nav bar (near-black navy) */
+  --footer: #0d0d1a;       /* footer (deepest) */
+
+  --navy: #233e68;         /* hero primary navy */
+  --navy-deep: #1b3a6b;    /* deep bands, callouts */
+  --navy-mid: #244271;     /* opportunity / leadership section bg */
+  --navy-quote: #16325c;   /* deepest quote band / sidebar */
+
+  --card: #2a4369;         /* cards sitting on navy */
+  --card-soft: #2e486f;    /* slightly lifted card / hover */
+
+  --gold: #c9a84c;         /* primary accent (used on navy sections) */
+  --gold-soft: #d8b85a;    /* brighter gold (emphasis text) */
+  --gold-deep: #b8973c;
+
+  --teal: #1a7a6e;         /* secondary accent — eyebrows/dividers on LIGHT sections */
+
+  --paper: #f2f4f7;        /* off-white audience section */
+  --white: #ffffff;
+
+  /* ---- Text ---- */
+  --t-on-navy: rgba(255, 255, 255, 0.92);
+  --t-on-navy-muted: rgba(206, 215, 230, 0.78);
+  --t-on-navy-faint: rgba(206, 215, 230, 0.55);
+
+  --t-heading: #1b3a6b;    /* headings on light bg */
+  --t-body: #3f4a5a;       /* body on light bg */
+  --t-muted: #5a6679;      /* muted body on light bg */
+  --t-faint: #8b94a3;
+
+  --line-light: #e6e9ef;   /* hairlines on light bg */
+  --line-on-navy: rgba(255, 255, 255, 0.12);
+
+  /* ---- Typography ---- */
+  --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Fluid type scale */
+  --fs-hero: clamp(3.2rem, 9.5vw, 8.5rem);     /* GAME CHANGERS */
+  --fs-h1: clamp(2.4rem, 6vw, 5rem);           /* big section CTA */
+  --fs-h2: clamp(2rem, 4.4vw, 3.5rem);         /* section titles */
+  --fs-h3: clamp(1.25rem, 2vw, 1.6rem);        /* card titles */
+  --fs-stat: clamp(4.5rem, 13vw, 11rem);       /* 86% */
+  --fs-lead: clamp(1.05rem, 1.6vw, 1.4rem);    /* lead paragraphs */
+  --fs-body: 1.0625rem;
+  --fs-sm: 0.9375rem;
+  --fs-eyebrow: 0.8125rem;
+
+  --lh-tight: 1.04;
+  --lh-snug: 1.25;
+  --lh-body: 1.7;
+
+  --ls-eyebrow: 0.22em;
+  --ls-display: 0.01em;
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --container-wide: 1320px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section-y: clamp(3.25rem, 6vw, 5.5rem);
+  --radius: 4px;
+  --radius-lg: 8px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.7s;
+
+  --header-h: 76px;
+}

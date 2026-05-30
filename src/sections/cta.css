@@ -1,0 +1,70 @@
+.cta {
+  background: var(--navy);
+  color: var(--t-on-navy);
+}
+
+.cta__inner {
+  max-width: 1180px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cta__eyebrow {
+  margin: 0;
+}
+
+.cta__title {
+  margin: clamp(1.1rem, 3vw, 1.8rem) 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: var(--ls-display);
+  color: var(--white);
+}
+
+.cta__line {
+  display: block;
+}
+
+.cta__accent {
+  color: var(--gold);
+}
+
+.cta__body {
+  max-width: 560px;
+  margin: clamp(1.5rem, 3.5vw, 2.2rem) auto 0;
+  color: var(--t-on-navy-muted);
+}
+
+.cta__contact {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.1rem);
+}
+
+.cta__email {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 500;
+  border-bottom: 1px solid var(--gold);
+}
+
+.cta__site {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--t-on-navy-faint);
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 860px) {
+  .cta__title {
+    line-height: 1.05;
+  }
+}

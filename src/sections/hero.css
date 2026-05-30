@@ -1,0 +1,236 @@
+/* ============================================================
+   Hero section
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Faint blueprint grid overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.05) 0,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 84px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.05) 0,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 84px
+    );
+  background-position: center top;
+  pointer-events: none;
+}
+
+/* Subtle radial vignette so type stays legible (echoes the crop's depth) */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    120% 90% at 18% 38%,
+    rgba(35, 62, 104, 0) 0%,
+    rgba(14, 28, 44, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Clear the fixed header, leave room for the scroll indicator */
+  padding-top: calc(var(--header-h) + clamp(2rem, 8vh, 6rem));
+  padding-bottom: clamp(5rem, 12vh, 8rem);
+}
+
+/* ---------- Eyebrow ---------- */
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--gold);
+  margin: 0 0 clamp(1.5rem, 4vh, 2.6rem);
+}
+
+.hero__eyebrow-rule {
+  display: inline-block;
+  width: clamp(28px, 4vw, 44px);
+  height: 1px;
+  background: var(--gold);
+  flex: 0 0 auto;
+}
+
+/* ---------- Title ---------- */
+.hero__title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__title-lead {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-hero);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.hero__title-accent {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 5.5vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.34em;
+  /* offset the trailing tracking so the block stays left-aligned */
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: clamp(0.2rem, 1vh, 0.6rem);
+}
+
+/* ---------- Lead ---------- */
+.hero__lead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-snug);
+  color: var(--t-on-navy-muted);
+  max-width: 46ch;
+  margin: clamp(1.6rem, 4.5vh, 2.6rem) 0 0;
+}
+
+/* ---------- Quote ---------- */
+.hero__quote {
+  margin: clamp(1.8rem, 4.5vh, 2.8rem) 0 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--gold);
+  max-width: 48ch;
+}
+
+.hero__quote-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+  color: var(--t-on-navy);
+}
+
+.hero__quote-cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.02em;
+  color: var(--gold-soft);
+}
+
+/* ---------- Scroll indicator ---------- */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.6rem, 4vh, 2.6rem);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  z-index: 1;
+}
+
+.hero__scroll-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--t-on-navy-faint);
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 48px;
+  background: var(--line-on-navy);
+  overflow: hidden;
+}
+
+.hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 40%;
+  background: var(--gold);
+  animation: hero-scroll-glide 2.2s var(--ease) infinite;
+}
+
+@keyframes hero-scroll-glide {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(250%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-line::after {
+    animation: none;
+    height: 100%;
+    opacity: 0.6;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .hero__title-accent {
+    letter-spacing: 0.26em;
+    text-indent: 0.26em;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero__inner {
+    padding-top: calc(var(--header-h) + 3rem);
+  }
+  .hero__title-accent {
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+  }
+  .hero__lead {
+    max-width: none;
+  }
+}

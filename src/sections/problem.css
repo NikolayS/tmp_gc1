@@ -1,0 +1,132 @@
+/* ============================================================
+   Problem — "There Is a Gap Between Caring and Results."
+   Light section (white bg, dark text). Teal eyebrow + divider.
+   ============================================================ */
+
+.problem {
+  background: var(--white);
+  color: var(--t-body);
+}
+
+/* ---- Head ---- */
+.problem__eyebrow {
+  color: var(--teal);
+}
+
+.problem__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+  letter-spacing: var(--ls-display);
+  color: var(--t-heading);
+  max-width: 30ch;
+}
+
+.problem__title span {
+  display: block;
+}
+
+/* ---- Two-column body ---- */
+.problem__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+/* ---- Left column ---- */
+.problem__stat {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-stat);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+.problem__stat-num {
+  color: var(--gold);
+}
+
+.problem__stat-pct {
+  color: var(--t-heading);
+}
+
+.problem__stat-caption {
+  font-style: italic;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--t-heading);
+  max-width: 22ch;
+}
+
+.problem__rule {
+  display: block;
+  width: 64px;
+  height: 3px;
+  background: var(--teal);
+  margin: 2rem 0;
+}
+
+.problem__left-body {
+  color: var(--t-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  max-width: 42ch;
+}
+
+/* ---- Right column ---- */
+.problem__right {
+  display: flex;
+  flex-direction: column;
+}
+
+.problem__p {
+  color: var(--t-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.problem__p + .problem__p {
+  margin-top: 1.15rem;
+}
+
+.problem__p em {
+  font-style: italic;
+}
+
+/* ---- Callout ---- */
+.problem__callout {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  background: var(--navy-deep);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.problem__callout-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: var(--lh-snug);
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.problem__callout-body {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
+
+/* ---- Responsive: stack to one column ---- */
+@media (max-width: 860px) {
+  .problem__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 8vw, 3.5rem);
+  }
+}

@@ -1,0 +1,209 @@
+/* ============================================================
+   Leadership — "The People Building This"
+   Background: --navy-mid, light text.
+   ============================================================ */
+
+.team {
+  background: var(--navy-mid);
+  color: var(--t-on-navy);
+}
+
+/* ---- Header ---- */
+.team__head {
+  max-width: 760px;
+}
+
+.team__eyebrow {
+  color: var(--gold);
+}
+
+.team__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  color: var(--white);
+}
+
+.team__title span {
+  display: block;
+}
+
+.team__lead {
+  margin: 1.25rem 0 0;
+  max-width: 46ch;
+  color: var(--t-on-navy-muted);
+}
+
+/* ============================================================
+   Card (shared between featured / grid / org)
+   ============================================================ */
+.team__card {
+  position: relative;
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-on-navy);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--radius);
+}
+
+/* Grid cards stack avatar above text */
+.team__card {
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Wide (featured + org) cards: avatar beside text */
+.team__card--wide {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.team__card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Avatar ---- */
+.team__avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.team__avatar--lg {
+  width: 72px;
+  height: 72px;
+  font-size: 1.35rem;
+}
+
+/* ---- Name ---- */
+.team__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.team__name--lg {
+  font-size: clamp(1.35rem, 2.4vw, 1.6rem);
+}
+
+/* ---- Role ---- */
+.team__role {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1.4;
+}
+
+/* ---- Bio ---- */
+.team__bio {
+  margin: 0.9rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--t-on-navy-muted);
+}
+
+.team__link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   Grid of non-featured members
+   ============================================================ */
+.team__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* ============================================================
+   "What Is Already Built" panel
+   ============================================================ */
+.team__built {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-on-navy);
+  border-radius: var(--radius);
+}
+
+.team__built-label {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.team__pills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.team__pill {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .team__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .team__card--wide {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .team__grid {
+    grid-template-columns: 1fr;
+  }
+  .team__pill {
+    white-space: normal;
+  }
+}

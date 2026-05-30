@@ -1,0 +1,17 @@
+{
+  "name": "game-changers-movement",
+  "version": "1.0.0",
+  "description": "Game Changers Movement — We Plant The Seed. Humanity Grows The Orchard. A static marketing site built with TypeScript.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}
