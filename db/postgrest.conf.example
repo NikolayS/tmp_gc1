@@ -1,0 +1,59 @@
+# PostgREST configuration for the intake API.
+#
+#   cp db/postgrest.conf.example db/postgrest.conf   # then fill in, do not commit
+#   postgrest db/postgrest.conf
+#
+# Assumes db/migrations/*.sql have been applied and the roles below exist.
+
+## Connection -----------------------------------------------------------------
+
+# The authenticator role. It should own nothing and be able to do nothing on its
+# own -- its only job is to SET ROLE to anon or authenticated per request:
+#
+#   CREATE ROLE anon NOLOGIN NOINHERIT;
+#   CREATE ROLE authenticated NOLOGIN NOINHERIT;
+#   CREATE ROLE authenticator LOGIN NOINHERIT PASSWORD 'CHANGE_ME';
+#   GRANT anon, authenticated TO authenticator;
+#
+# The migrations grant anon/authenticated exactly two things: SELECT on
+# public.questionnaire_question and EXECUTE on public.submit_intake.
+db-uri = "postgres://authenticator:CHANGE_ME@localhost:5432/gamechangers"
+
+# Only this schema is exposed. The intake schema holds the base tables and is
+# never reachable over HTTP.
+db-schemas = "public"
+
+# The role used when no JWT is presented -- i.e. every visitor of the intake
+# form.
+db-anon-role = "anon"
+
+## Auth -----------------------------------------------------------------------
+
+# 32+ random bytes: openssl rand -base64 48
+jwt-secret = "CHANGE_ME_32_BYTES_MINIMUM"
+jwt-secret-is-base64 = false
+
+## Server ---------------------------------------------------------------------
+
+server-host = "!4"
+server-port = 3000
+
+# The static site's origin. Narrow this in production.
+server-cors-allowed-origins = "http://localhost:5173"
+
+## Hardening ------------------------------------------------------------------
+
+db-pool = 10
+db-pool-acquisition-timeout = 10
+
+# Cap the request body. A valid submission is 8 short answers and a phone
+# number; nothing legitimate comes close to this.
+db-max-rows = 1000
+
+# Leave OpenAPI off: the intake API is two endpoints and the front end already
+# knows them. Publishing a schema description only helps someone mapping the
+# surface.
+openapi-mode = "disabled"
+
+# Do not log request bodies -- they contain phone numbers.
+log-level = "error"

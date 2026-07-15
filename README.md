@@ -23,7 +23,8 @@ src/
     base.css            # reset + shared utilities
   sections/             # one <name>.ts (returns HTML) + <name>.css per section
     nav, hero, band, problem, opportunity, mission, audience, leadership, cta, footer
-scripts/                # build-time agent workflows used to author & QA the sections
+db/                     # intake database: migrations, tests, PostgREST config
+scripts/                # build-time agent workflows + db-test.sh
 ```
 
 ## Develop
@@ -33,7 +34,20 @@ npm install
 npm run dev        # local dev server
 npm run build      # type-check + production build to dist/
 npm run preview    # serve the production build
+npm run db:test    # intake database tests (needs Docker, or set DATABASE_URL)
 ```
+
+## Intake database
+
+The site is static, but the intake flow — 8 questions and a phone number — is
+backed by PostgreSQL behind PostgREST. Schema, migrations, tests and the API
+contract live in [`db/`](db/README.md).
+
+The phone number is sensitive: base tables are unreachable over HTTP, and the
+one write endpoint (`POST /rpc/submit_intake`) is a transactional
+`SECURITY DEFINER` RPC that returns an opaque submission `uuid` and nothing
+else. The questionnaire ships as a **draft with no questions** — it is inert
+until the 8 questions' copy is supplied and it is published.
 
 ## Design system
 
