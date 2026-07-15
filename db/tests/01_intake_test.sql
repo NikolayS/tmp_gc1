@@ -109,6 +109,26 @@ BEGIN
 END;
 $$;
 
+-- There is no is_required flag anywhere. submit_intake demands an answer to
+-- every defined question, so a column advertising optional questions would
+-- promise something the RPC refuses to honour. Re-adding it means designing
+-- optional-question semantics that keep the exactly-N rule coherent.
+DO $$
+DECLARE
+  v_found text;
+BEGIN
+  SELECT string_agg(table_schema || '.' || table_name, ', ')
+    INTO v_found
+    FROM information_schema.columns
+   WHERE column_name = 'is_required'
+     AND table_schema IN ('intake', 'public');
+
+  PERFORM pg_temp.ok(v_found IS NULL,
+    'no is_required flag: optional questions are not expressible (found on: '
+    || coalesce(v_found, '-') || ')');
+END;
+$$;
+
 -- The submit RPC must be SECURITY DEFINER with a pinned search_path.
 DO $$
 DECLARE

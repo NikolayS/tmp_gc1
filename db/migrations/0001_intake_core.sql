@@ -118,7 +118,13 @@ CREATE TABLE intake.question (
                                CHECK (answer_type IN ('text', 'long_text', 'single_choice', 'multi_choice')),
   -- Choice payload for *_choice types; NULL for free text.
   options          jsonb       CHECK (options IS NULL OR jsonb_typeof(options) = 'array'),
-  is_required      boolean     NOT NULL DEFAULT true,
+  -- No is_required column on purpose: every defined question must be answered.
+  -- A submission must carry exactly expected_question_count answers, so an
+  -- optional question is not expressible today, and a column claiming otherwise
+  -- would be a lie the RPC contradicts. Adding real optional-question support
+  -- means reworking the count rule (e.g. expected = count of required
+  -- questions, with optional answers permitted above it) -- a deliberate
+  -- change, not a default.
   created_at       timestamptz NOT NULL DEFAULT clock_timestamp(),
   updated_at       timestamptz NOT NULL DEFAULT clock_timestamp(),
 

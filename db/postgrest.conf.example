@@ -46,8 +46,11 @@ server-cors-allowed-origins = "http://localhost:5173"
 db-pool = 10
 db-pool-acquisition-timeout = 10
 
-# Cap the request body. A valid submission is 8 short answers and a phone
-# number; nothing legitimate comes close to this.
+# Cap the rows any single *response* may contain. This is a runaway-read guard
+# for GET /questionnaire_question, nothing more. It does not limit request
+# bodies: PostgREST has no such setting, so cap the submission payload at the
+# reverse proxy (e.g. nginx client_max_body_size 16k). The answer length limit
+# in submit_intake is the database-side backstop.
 db-max-rows = 1000
 
 # Leave OpenAPI off: the intake API is two endpoints and the front end already

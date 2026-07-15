@@ -25,8 +25,8 @@ CREATE OR REPLACE VIEW public.questionnaire_question AS
     qn.prompt,
     qn.help_text,
     qn.answer_type,
-    qn.options,
-    qn.is_required
+    qn.options
+    -- Every question listed here must be answered: see intake.question.
   FROM intake.question qn
   JOIN intake.questionnaire q ON q.id = qn.questionnaire_id
   WHERE q.status = 'published'
